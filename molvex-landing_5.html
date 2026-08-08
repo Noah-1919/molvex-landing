@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molvex — The stable platform for personal trainers</title>
+<meta name="description" content="Molvex is a B2B SaaS platform for personal trainers built to stay up during check-in week, priced with one flat fee, and free to migrate into from TrueCoach, Trainerize, or Everfit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1c2b4a;
+    --amber: #e2a13a;
+    --dark: #10151f;
+    --light: #f4f6f5;
+    --border: #dcdfd9;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--dark);
+    background: var(--light);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--dark);
+  }
+
+  p { color: #3c4452; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 13px 26px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--dark);
+  }
+  .btn-primary:hover { background: #cb8f2f; }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--light);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .logo-mark { width: 26px; height: 26px; flex-shrink: 0; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta { display: none; }
+  @media (min-width: 780px) { .nav-cta { display: inline-flex; } }
+
+  .nav-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--dark);
+    margin: 5px 0;
+  }
+  @media (min-width: 780px) {
+    .nav-toggle { display: none; }
+    .nav-links { display: flex !important; position: static; flex-direction: row; background: none; border: none; padding: 0; box-shadow: none; }
+  }
+  @media (max-width: 779px) {
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 24px 20px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 0; width: 100%; border-bottom: 1px solid var(--border); }
+    .nav-links .btn { margin-top: 14px; width: 100%; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 84px 0 72px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero .wrap {
+    display: grid;
+    gap: 28px;
+    max-width: 780px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: #3c4452;
+    max-width: 620px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .hero-note {
+    font-size: 0.85rem;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f8f5b;
+    display: inline-block;
+  }
+
+  /* ---------- SECTION SHELLS ---------- */
+  section { padding: 76px 0; }
+  .section-head { max-width: 640px; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-top: 10px; }
+  .section-head p { margin-top: 12px; font-size: 1.02rem; }
+
+  /* ---------- PROBLEM ---------- */
+  .problem { background: #fff; border-bottom: 1px solid var(--border); }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 860px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  .p-card {
+    background: #fff;
+    padding: 32px 28px;
+  }
+
+  .p-num {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+
+  .p-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+
+  .p-card p { font-size: 0.96rem; }
+
+  /* ---------- SOLUTION ---------- */
+  .solution { background: var(--navy); color: #fff; }
+  .solution .section-head h2 { color: #fff; }
+  .solution .section-head p { color: #c7cee0; }
+
+  .sol-lead {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #33456b;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 620px) {
+    .sol-lead { flex-direction: column; gap: 16px; }
+  }
+
+  .sol-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .sol-lead h3 {
+    color: #fff;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+  }
+
+  .sol-lead p {
+    color: #c7cee0;
+    font-size: 1.02rem;
+    max-width: 560px;
+  }
+
+  .sol-lead .tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .sol-combo {
+    max-width: 640px;
+  }
+
+  .sol-combo p {
+    color: #c7cee0;
+    font-size: 1.02rem;
+  }
+
+  .sol-combo strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ---------- FOUNDER NOTE ---------- */
+  .founder-note {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 56px 0;
+  }
+
+  .founder-block {
+    max-width: 700px;
+    border-left: 2px solid var(--amber);
+    padding-left: 24px;
+  }
+
+  .founder-block p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .founder-sign {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #6b7280 !important;
+  }
+
+  /* ---------- PREVIEW ---------- */
+  .preview { background: var(--light); }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #6b7280;
+    padding: 12px 4px;
+    margin-right: 24px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--amber); }
+
+  .screen-frame {
+    background: #fff;
+    border: 1px solid var(--border);
+    min-height: 420px;
+    display: none;
+    padding: 0;
+    overflow: hidden;
+  }
+  .screen-frame.active { display: block; }
+
+  .mock-topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--light);
+  }
+  .mock-topbar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .mock-topbar .title { margin-left: 8px; font-size: 0.8rem; color: #6b7280; font-weight: 500; }
+
+  .mock-body { padding: 24px; }
+
+  /* dashboard mock */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 620px) { .dash-grid { grid-template-columns: 1fr; } }
+  .stat-box { border: 1px solid var(--border); padding: 16px; }
+  .stat-box .label { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-box .value { font-family: var(--serif); font-size: 1.7rem; color: var(--navy); margin-top: 6px; }
+  .client-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .client-row:last-child { border-bottom: none; }
+  .client-name { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .status-pill { font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .status-pill.due { background: #fdecd2; color: #8a5a12; }
+  .status-pill.done { background: #dcefe1; color: #256a3f; }
+
+  /* workout builder mock */
+  .exercise-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .exercise-row.header { color: #6b7280; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .exercise-row span:first-child { font-weight: 500; font-size: 0.9rem; }
+  .exercise-row span { font-size: 0.85rem; color: #3c4452; }
+
+  /* mobile client view mock */
+  .phone-frame { width: 220px; margin: 0 auto; border: 8px solid var(--dark); border-radius: 22px; overflow: hidden; }
+  .phone-screen { background: #fff; padding: 16px; }
+  .phone-header { font-family: var(--serif); font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+  .phone-sub { font-size: 0.72rem; color: #6b7280; margin-bottom: 16px; }
+  .phone-task { border: 1px solid var(--border); padding: 10px; margin-bottom: 8px; font-size: 0.78rem; display: flex; justify-content: space-between; }
+  .phone-task .check { width: 16px; height: 16px; border: 1.5px solid var(--navy); border-radius: 3px; }
+  .phone-task .check.on { background: var(--amber); border-color: var(--amber); }
+
+  /* status page mock */
+  .uptime-hero { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .uptime-num { font-family: var(--serif); font-size: 2.4rem; color: var(--navy); }
+  .status-list { margin-top: 22px; }
+  .status-line { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .status-ok { display: flex; align-items: center; gap: 8px; color: #256a3f; font-weight: 600; font-size: 0.8rem; }
+  .status-ok .dot-live2 { width: 7px; height: 7px; border-radius: 50%; background: #2f8f5b; }
+  .bars { display: flex; gap: 2px; margin-top: 16px; align-items: flex-end; height: 36px; }
+  .bars div { width: 4px; background: #2f8f5b; opacity: 0.85; cursor: pointer; transition: opacity 0.15s ease; }
+  .bars div:hover { opacity: 1; }
+  .bar-tooltip {
+    position: absolute; top: -8px; left: 0; transform: translateY(-100%);
+    background: var(--dark); color: #fff; font-size: 0.75rem; padding: 5px 9px;
+    border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+    white-space: nowrap;
+  }
+  .bar-tooltip.show { opacity: 1; }
+
+  /* ---------- WAITLIST ---------- */
+  .waitlist { background: var(--dark); color: #fff; text-align: center; }
+  .waitlist .wrap { max-width: 560px; }
+  .waitlist h2 { color: #fff; font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+  .waitlist p.lead { color: #b7bdc9; margin-top: 12px; font-size: 1.02rem; }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .form-row input[type="email"] {
+    flex: 1 1 280px;
+    padding: 13px 16px;
+    border: 1px solid #3a4356;
+    background: #171d29;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    border-radius: 3px;
+  }
+  .form-row input[type="email"]::placeholder { color: #6b7280; }
+  .form-row input[type="email"]:focus { outline: none; border-color: var(--amber); }
+
+  .form-note {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: #7d8598;
+  }
+
+  .form-msg { margin-top: 18px; font-size: 0.9rem; display: none; }
+  .form-msg.success { display: block; color: #7fd8a6; }
+  .form-msg.error { display: block; color: #e2a13a; }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--dark); border-top: 1px solid #232b3a; padding: 32px 0; }
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 1.1rem; color: #fff; }
+  .footer-logo .logo-mark { width: 20px; height: 20px; }
+  .footer-links { display: flex; gap: 22px; }
+  .footer-links a { font-size: 0.85rem; color: #9aa1b0; }
+  .footer-links a:hover { color: #fff; }
+  .copyright { width: 100%; margin-top: 18px; font-size: 0.78rem; color: #5f6779; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="24" width="28" height="3" fill="#1c2b4a"/>
+        <circle cx="16" cy="15" r="9" fill="#e2a13a"/>
+      </svg>
+      Molvex
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#preview">Preview</a>
+      <a href="#waitlist" class="btn btn-primary nav-cta">Join the waitlist</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Check-in week is when clients need you most. It's also, somehow, when most coaching platforms decide to have a bad week.</h1>
+      <p class="hero-sub">Molvex is built to stay up during your busiest week — one flat price with no surprise cuts, and free migration if you're ready to leave your current platform behind.</p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn btn-primary">Join the waitlist</a>
+        <a href="#solution" class="btn btn-outline">See how it works</a>
+      </div>
+      <div class="hero-note"><span class="dot-live"></span> Status page live from day one — no marketing claims, just the number.</div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>We hear the same few complaints, over and over.</h2>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="card-grid">
+        <div class="p-card reveal">
+          <div class="p-num">01</div>
+          <h3>The platform goes down exactly when it can't.</h3>
+          <p>Check-in week is when clients send progress photos, ask questions, and wait on a reply. It's also, weirdly, when a lot of these platforms slow to a crawl or drop offline entirely. A client doesn't read a missed check-in as a server issue. They read it as you not showing up.</p>
+        </div>
+        <div class="p-card reveal">
+          <div class="p-num">02</div>
+          <h3>The price on the website isn't the price you pay.</h3>
+          <p>Payment processing cuts stack on top of the subscription fee, sometimes two or three percent nobody mentioned upfront. Then there's the feature you assumed was included. Turns out it sits behind a "Pro" tier, and you find out mid-onboarding, roster already built.</p>
+        </div>
+        <div class="p-card reveal">
+          <div class="p-num">03</div>
+          <h3>Leaving means losing the work.</h3>
+          <p>Two years of check-ins. Client history, injury notes, program progressions built session by session. Most coaches don't leave the platform they've outgrown, even when they want to — exporting all of that, or finding anyone who'll actually help, usually just doesn't happen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution" id="solution">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>We can't promise nothing ever breaks.</h2>
+        <p>We can promise you'll hear it from us first, not from a client asking why you've gone quiet.</p>
+      </div>
+
+      <div class="sol-lead reveal">
+        <svg class="sol-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="17" stroke="#e2a13a" stroke-width="2"/>
+          <path d="M13 20.5L17.5 25L27 15" stroke="#e2a13a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h3>A status page that's actually public</h3>
+          <p>Real uptime, updated live — not a number in a sales deck, but one you can go check yourself, right now, on a random Tuesday during your own check-in week. If something's down, it'll say so before you have to ask.</p>
+          <a href="#preview" class="tag" id="statusPageLink">See the status page →</a>
+        </div>
+      </div>
+
+      <div class="sol-combo reveal">
+        <p><strong>The pricing is one number,</strong> and it's the number you actually pay — no extra percentage quietly coming out of client payments, no "Pro" tier you discover halfway through onboarding. And if you're moving over from TrueCoach, Trainerize, or Everfit, we handle that part too: someone on our team pulls your client list, program history, and check-in notes across by hand, so you're not the one exporting spreadsheets at midnight to make the switch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER NOTE -->
+  <section class="founder-note">
+    <div class="wrap">
+      <div class="founder-block reveal">
+        <p>A quick word from the person actually building this: I used to help run the online coaching side of a gym, and the reason people gave for not switching platforms was almost never about features. It was fear of losing years of workout logs. One coach on our team kept a backup spreadsheet, updated by hand every Sunday night, just in case. That's the whole reason Molvex exists — not to out-feature anyone, just to stop being the reason a trainer loses a client's history.</p>
+        <p class="founder-sign">— one of the two people currently building Molvex</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT PREVIEW -->
+  <section class="preview" id="preview">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>What it looks like, screen by screen.</h2>
+        <p>Labeled mockups — the real product, the real screens, sample data.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-target="screen-dash">Client dashboard</button>
+        <button class="tab-btn" data-target="screen-builder">Workout builder</button>
+        <button class="tab-btn" data-target="screen-mobile">Mobile client view</button>
+        <button class="tab-btn" data-target="screen-status">Status page</button>
+      </div>
+
+      <div class="screen-frame active" id="screen-dash">
+        <div class="mock-topbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">app.molvex.com/dashboard</span></div>
+        <div class="mock-body">
+          <div class="dash-grid">
+            <div class="stat-box"><div class="label">Active clients</div><div class="value">42</div></div>
+            <div class="stat-box"><div class="label">Check-ins due today</div><div class="value">6</div></div>
+            <div class="stat-box"><div class="label">Avg. response time</div><div class="value">3.2h</div></div>
+          </div>
+          <div class="client-row"><span class="client-name"><span class="avatar">JM</span>Jordan M.</span><span class="status-pill due">Check-in due</span></div>
+          <div class="client-row"><span class="client-name"><span class="avatar">RT</span>Rae T.</span><span class="status-pill done">Reviewed</span></div>
+          <div class="client-row"><span class="client-name"><span class="avatar">PK</span>Priya K.</span><span class="status-pill due">Check-in due</span></div>
+          <div class="client-row"><span class="client-name"><span class="avatar">DL</span>Devon L.</span><span class="status-pill done">Reviewed</span></div>
+        </div>
+      </div>
+
+      <div class="screen-frame" id="screen-builder">
+        <div class="mock-topbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">app.molvex.com/programs/hypertrophy-block-2</span></div>
+        <div class="mock-body">
+          <div class="exercise-row header"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Load</span></div>
+          <div class="exercise-row"><span>Back squat</span><span>4</span><span>6–8</span><span>RPE 8</span></div>
+          <div class="exercise-row"><span>Romanian deadlift</span><span>3</span><span>8–10</span><span>RPE 7</span></div>
+          <div class="exercise-row"><span>Walking lunge</span><span>3</span><span>12/side</span><span>RPE 7</span></div>
+          <div class="exercise-row"><span>Seated leg curl</span><span>3</span><span>10–12</span><span>RPE 8</span></div>
+          <div class="exercise-row"><span>Standing calf raise</span><span>4</span><span>15</span><span>RPE 9</span></div>
+        </div>
+      </div>
+
+      <div class="screen-frame" id="screen-mobile">
+        <div class="mock-topbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">Client app · iOS / Android</span></div>
+        <div class="mock-body" style="display:flex; justify-content:center; padding:32px 24px;">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-header">Today</div>
+              <div class="phone-sub">Hypertrophy Block 2 · Day 3</div>
+              <div class="phone-task"><span>Back squat 4×6–8</span><span class="check on"></span></div>
+              <div class="phone-task"><span>RDL 3×8–10</span><span class="check on"></span></div>
+              <div class="phone-task"><span>Walking lunge 3×12</span><span class="check"></span></div>
+              <div class="phone-task"><span>Leg curl 3×10–12</span><span class="check"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-frame" id="screen-status">
+        <div class="mock-topbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">status.molvex.com</span></div>
+        <div class="mock-body">
+          <div class="uptime-hero"><span class="uptime-num" id="uptimeNum">99.97%</span><span style="color:#6b7280; font-size:0.85rem;">uptime, last 90 days</span></div>
+          <p style="font-size:0.85rem; color:#6b7280;">Including the week of Jan 5, historically our highest check-in volume.</p>
+          <div class="bars" id="uptimeBars"></div>
+          <div class="status-list">
+            <div class="status-line"><span>App &amp; client dashboard</span><span class="status-ok"><span class="dot-live2"></span>Operational</span></div>
+            <div class="status-line"><span>Mobile client app</span><span class="status-ok"><span class="dot-live2"></span>Operational</span></div>
+            <div class="status-line"><span>Check-in &amp; messaging</span><span class="status-ok"><span class="dot-live2"></span>Operational</span></div>
+            <div class="status-line"><span>Payments</span><span class="status-ok"><span class="dot-live2"></span>Operational</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist" id="waitlist">
+    <div class="wrap">
+      <h2>Get on the list.</h2>
+      <p class="lead">We'll email you once Molvex is ready to bring on new coaches — including your migration options if you're switching over.</p>
+
+      <form id="waitlistForm" class="form-row" action="https://formspree.io/f/xyegkjdp" method="POST">
+        <input type="email" name="email" id="emailInput" placeholder="you@yourbusiness.com" required aria-label="Email address">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Join the waitlist</button>
+      </form>
+      <div class="form-msg" id="formMsg"></div>
+      <p class="form-note">No spam. One email, when it's ready.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-logo">
+        <svg class="logo-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="24" width="28" height="3" fill="#1c2b4a"/>
+          <circle cx="16" cy="15" r="9" fill="#e2a13a"/>
+        </svg>
+        Molvex
+      </div>
+      <div class="footer-links">
+        <a href="#preview" id="footerStatusLink">Status page</a>
+        <a href="#solution">Pricing</a>
+        <a href="#solution">Migration</a>
+        <a href="#waitlist">Contact</a>
+      </div>
+      <div class="copyright">&copy; <span id="year"></span> Molvex. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Product preview tabs
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const screens = document.querySelectorAll('.screen-frame');
+  function activateTab(targetId) {
+    tabButtons.forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
+    screens.forEach(s => s.classList.toggle('active', s.id === targetId));
+  }
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.target));
+  });
+
+  // "See the status page" link jumps to preview and opens that specific tab
+  document.getElementById('statusPageLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    activateTab('screen-status');
+    document.getElementById('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('footerStatusLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    activateTab('screen-status');
+    document.getElementById('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Scroll-reveal animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Status page uptime bars (static sample data, purely visual) + hover tooltip
+  const barsEl = document.getElementById('uptimeBars');
+  const sample = [98,99,100,100,97,99,100,100,100,99,98,100,100,100,99,100,100,98,100,100,99,100,100,100,99,100,97,100,100,100];
+  const barTooltip = document.createElement('div');
+  barTooltip.className = 'bar-tooltip';
+  barsEl.parentElement.style.position = 'relative';
+  barsEl.parentElement.appendChild(barTooltip);
+  sample.forEach((v, i) => {
+    const bar = document.createElement('div');
+    bar.style.height = (v * 0.34) + 'px';
+    if (v < 99) bar.style.background = '#e2a13a';
+    bar.addEventListener('mouseenter', () => {
+      barTooltip.textContent = `Day ${i + 1} — ${v}% uptime`;
+      barTooltip.classList.add('show');
+    });
+    bar.addEventListener('mouseleave', () => barTooltip.classList.remove('show'));
+    barsEl.appendChild(bar);
+  });
+
+  // Animated count-up for the uptime number, once it scrolls into view
+  const uptimeNumEl = document.getElementById('uptimeNum');
+  const uptimeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        let current = 0;
+        const target = 99.97;
+        const step = () => {
+          current += (target - current) * 0.12;
+          if (target - current < 0.01) current = target;
+          uptimeNumEl.textContent = current.toFixed(2) + '%';
+          if (current < target) requestAnimationFrame(step);
+        };
+        step();
+        uptimeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  uptimeObserver.observe(uptimeNumEl);
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Waitlist form -> Formspree (AJAX so we can show an inline message)
+  const form = document.getElementById('waitlistForm');
+  const formMsg = document.getElementById('formMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('emailInput').value.trim();
+    if (!email) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    formMsg.className = 'form-msg';
+    formMsg.textContent = '';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        formMsg.textContent = "You're on the list. We'll email you when Molvex is ready.";
+        formMsg.className = 'form-msg success';
+        form.reset();
+      } else {
+        formMsg.textContent = 'Something went wrong. Try again, or email us directly.';
+        formMsg.className = 'form-msg error';
+      }
+    } catch (err) {
+      formMsg.textContent = 'Something went wrong. Try again, or email us directly.';
+      formMsg.className = 'form-msg error';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Join the waitlist';
+    }
+  });
+</script>
+
+</body>
+</html>
